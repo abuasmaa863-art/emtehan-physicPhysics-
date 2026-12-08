@@ -1,491 +1,127 @@
-الكتابة
 <!DOCTYPE html>
-<html ="ar" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>امتحان الفيزياء — الحركة التوافقية البسيطة</title>
-  <style>
-    :root {
-      --bg: #f4f6fb; --card: #ffffff; --primary: #1d4ed8;
-      --primary-dark: #1e3a8a; --success: #15803d;
-      --success-bg: #dcfce7; --danger: #b91c1c;
-      --danger-bg: #fee2e2; --warning-bg: #fef3c7;
-      --text: #0f172a; --muted: #475569; --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.7;
-    }
-    .topbar {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff; padding: 16px 20px; position: sticky;
-      top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-    .topbar-inner {
-      max-width: 900px; margin: 0 auto; display: flex;
-      justify-content: space-between; align-items: center;
-      gap: 12px; flex-wrap: wrap;
-    }
-    .topbar h1 { margin: 0; font-size: 1.15rem; }
-    .topbar .sub { font-size: 0.85rem; opacity: 0.9; }
-    .teacher-btn {
-      background: rgba(255,255,255,0.15); color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .teacher-btn:hover { background: rgba(255,255,255,0.25); }
-    .container { max-width: 900px; margin: 24px auto 60px; padding: 0 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px; margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .section-title {
-      font-size: 1.15rem; font-weight: 700; color: var(--primary-dark);
-      margin: 0 0 14px; padding-bottom: 8px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    label.field-label { display: block; font-weight: 700; margin-bottom: 6px; }
-    input[type="text"], textarea {
-      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-size: 1rem; font-family: inherit;
-      background: #fff; color: var(--text);
-    }
-    input[type="text"]:focus, textarea:focus {
-      outline: none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
-    }
-    textarea { min-height: 88px; resize: vertical; }
-    .question {
-      padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px;
-      margin-bottom: 14px; background: #fafcff;
-    }
-    .q-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 10px; font-weight: 700; margin-bottom: 10px;
-    }
-    .q-pts {
-      background: #eff6ff; color: var(--primary-dark);
-      padding: 2px 9px; border-radius: 999px;
-      font-size: 0.8rem; white-space: nowrap;
-    }
-    .options { display: grid; gap: 8px; }
-    .opt {
-      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border: 1px solid var(--border); border-radius: 9px;
-      background: #fff; cursor: pointer; transition: 0.15s;
-    }
-    .opt:hover { border-color: var(--primary); background: #f8faff; }
-    .opt input { transform: scale(1.15); cursor: pointer; }
-    .submit-box { text-align: center; margin-top: 24px; }
-    .btn-primary {
-      background: var(--primary); color: #fff; border: none;
-      padding: 14px 32px; font-size: 1.05rem; font-weight: 700;
-      border-radius: 12px; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(29,78,216,0.25);
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary {
-      background: #0f766e; color: #fff; border: none;
-      padding: 11px 20px; font-size: 0.95rem; font-weight: 700;
-      border-radius: 10px; cursor: pointer;
-    }
-    .btn-secondary:hover { background: #115e59; }
-    .locked-banner {
-      background: var(--warning-bg); border: 1px solid #f59e0b;
-      color: #78350f; padding: 14px 18px; border-radius: 12px;
-      margin-bottom: 18px; font-weight: 700;
-    }
-    .result-card { border: 2px solid var(--primary); background: #f8faff; }
-    .score-big {
-      font-size: 2rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0;
-    }
-    .feedback { margin-top: 10px; padding: 10px 12px; border-radius: 9px; font-size: 0.92rem; }
-    .fb-ok { background: var(--success-bg); color: var(--success); font-weight: 600; }
-    .fb-bad { background: var(--danger-bg); color: var(--danger); font-weight: 600; }
-    .fb-essay { background: #f1f5f9; color: #1e293b; margin-top: 8px; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .hidden { display: none !important; }
-    .teacher-panel {
-      background: #fffbeb; border: 2px dashed #d97706;
-      border-radius: 12px; padding: 16px; margin-bottom: 18px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان الفيزياء — الملف الدائري والملف اللولبي</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--primary:#1d4ed8;--dark:#1e3a8a;--text:#0f172a;--muted:#475569;--border:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--warn:#fff7d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+header{background:linear-gradient(130deg,var(--dark),var(--primary));color:white;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.head{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.2rem;margin:0}.sub{font-size:.9rem;opacity:.92}
+.timer{font-size:1.25rem;font-weight:bold;background:#ffffff20;border:1px solid #ffffff70;border-radius:10px;padding:5px 12px;white-space:nowrap}
+main{max-width:900px;margin:22px auto 60px;padding:0 14px}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #0f172a08}
+h2{font-size:1.1rem;color:var(--dark);margin:0 0 14px;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+label.field{display:block;font-weight:bold;margin-bottom:5px}input[type=text],textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;font:inherit;background:white}
+.question{padding:14px;border:1px solid #e2e8f0;border-radius:11px;margin:12px 0;background:#fbfdff}
+.qhead{font-weight:bold;display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.pts{color:var(--dark);background:#eff6ff;padding:1px 9px;border-radius:20px;white-space:nowrap;font-size:.85rem}
+.options{display:grid;gap:8px}.opt{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:white;cursor:pointer}.opt input{margin-top:7px;transform:scale(1.15)}
+textarea{min-height:95px;resize:vertical}.hint{font-size:.9rem;color:var(--muted)}
+button{border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:bold;cursor:pointer}.submit{background:var(--primary);color:white;font-size:1.05rem}.teacher{background:#fffbeb;border:1px dashed #d97706}.secondary{background:#0f766e;color:white}.hidden{display:none!important}
+.notice{background:var(--warn);border:1px solid #eab308;border-radius:10px;padding:12px;margin-bottom:15px}
+.result{border:2px solid var(--primary);background:#f8faff}.score{font-size:1.7rem;font-weight:bold;color:var(--dark)}
+.feedback{padding:8px;border-radius:8px;margin-top:8px}.good{background:#dcfce7;color:var(--ok)}.wrong{background:#fee2e2;color:var(--bad)}.essayfb{background:#f1f5f9}
+.actions{text-align:center;margin:22px 0}
+@media(max-width:600px){.card{padding:14px}.head{align-items:flex-start}.timer{font-size:1.05rem}}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <div>
-        <h1>امتحان الفيزياء — الدرس 1: الحركة التوافقية البسيطة</h1>
-        <div class="sub">20 سؤال اختيار من متعدد + 5 أسئلة مقالية (المجموع: 30 درجة)</div>
-      </div>
-      <button class="teacher-btn" onclick="toggleTeacherPanel()">وضع المعلم</button>
-    </div>
-  </div>
-
-  <div class="container">
-    <div id="teacherPanel" class="teacher-panel hidden">
-      <strong>لوحة المعلم:</strong> أدخل رمز المعلم (الافتراضي: <code>1234</code>) لمسح قفل التسليم من هذا المتصفح عند الاختبار.
-      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-        <input type="text" id="teacherPin" placeholder="أدخل رمز المعلم" style="max-width:200px;" />
-        <button class="btn-secondary" onclick="unlockExamForTeacher()">فك القفل وإعادة الضبط</button>
-      </div>
-      <div id="teacherMsg" class="muted" style="margin-top:8px;"></div>
-    </div>
-
-    <div id="lockedBanner" class="locked-banner hidden">
-      تم تسليم هذا الامتحان مسبقاً من هذا المتصفح، ولا يُسمح بالتعديل أو إعادة الحل.
-    </div>
-
-    <div id="resultBox" class="card result-card hidden">
-      <div class="section-title">نتيجة الامتحان</div>
-      <div id="studentSummary" style="font-weight:700;"></div>
-      <div id="scoreDisplay" class="score-big"></div>
-      <div id="breakdownDisplay" class="muted"></div>
-      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <button class="btn-secondary" onclick="copyWhatsAppResult()">نسخ النتيجة لإرسالها على واتساب</button>
-        <span id="copyStatus" class="muted"></span>
-      </div>
-    </div>
-
-    <form id="examForm" onsubmit="submitExam(event)">
-      <div class="card">
-        <div class="section-title">بيانات الطالب</div>
-        <label class="field-label" for="studentName">الاسم الثلاثي للطالب *</label>
-        <input type="text" id="studentName" required placeholder="اكتب اسمك الثلاثي هنا..." />
-        <div class="muted" style="margin-top:6px;">تنبيه: بمجرد الضغط على «تسليم الامتحان» سيتم احتساب الدرجة وقفل المحاولة نهائياً.</div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">أولاً: أسئلة الاختيار من متعدد (20 سؤالاً — 20 درجة)</div>
-        <div id="mcqContainer"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">ثانياً: الأسئلة المقالية (5 أسئلة — 10 درجات)</div>
-        <div id="essayContainer"></div>
-      </div>
-
-      <div class="submit-box" id="submitBox">
-        <button type="submit" class="btn-primary">تسليم الامتحان وحساب الدرجة</button>
-      </div>
-    </form>
-  </div>
-
-  <script>
-    const STORAGE_KEY = "egx_shm_exam_locked_v1";
-    const TEACHER_PIN = "1234";
-
-    const mcqQuestions = [
-      {
-        q: "الحركة الاهتزازية الدورية التي تمثل بمنحنى جيبي وتتناسب فيها قوة الاسترداد طردياً مع الإزاحة في الاتجاه المضاد تسمى:",
-        options: ["حركة دائرية منتظمة", "حركة توافقية بسيطة", "حركة موجية", "حركة عشوائية"],
-        ans: 1
-      },
-      {
-        q: "في الحركة التوافقية البسيطة، تتناسب العجلة مع الإزاحة عن موضع الاتزان:",
-        options: ["طردياً وفي نفس الاتجاه", "عكسياً وفي نفس الاتجاه", "طردياً وفي الاتجاه المضاد", "عكسياً وفي الاتجاه المضاد"],
-        ans: 2
-      },
-      {
-        q: "تُحسب السرعة الزاوية (ω) بوحدة rad/s من العلاقة:",
-        options: ["ω = 2π / f", "ω = 2πf = 2π / T", "ω = T / 2π", "ω = πf²"],
-        ans: 1
-      },
-      {
-        q: "معادلة الإزاحة (X) في الحركة التوافقية البسيطة هي:",
-        options: ["X = A cos ωt", "X = ωA sin ωt", "X = A sin ωt", "X = -ω²A sin ωt"],
-        ans: 2
-      },
-      {
-        q: "معادلة السرعة (V) في الحركة التوافقية البسيطة هي:",
-        options: ["V = A sin ωt", "V = ωA cos ωt", "V = -ω²X", "V = ½ kA²"],
-        ans: 1
-      },
-      {
-        q: "معادلة العجلة (a) بدلالة الزمن هي:",
-        options: ["a = ω²A cos ωt", "a = -ωA sin ωt", "a = -ω²A sin ωt", "a = -ωX"],
-        ans: 2
-      },
-      {
-        q: "تُكتب العجلة (a) بدلالة الإزاحة (X) والسرعة الزاوية (ω) على الصورة:",
-        options: ["a = ω²X", "a = -ω²X", "a = -(k/m)X", "الإجابة الثانية والثالثة صحيحتان"],
-        ans: 3
-      },
-      {
-        q: "قانون قوة الاسترداد (F) هو:",
-        options: ["F = mω²X", "F = kX", "F = ma = -mω²X = -kX", "F = ½ kX²"],
-        ans: 2
-      },
-      {
-        q: "تُحسب السرعة الزاوية (ω) بدلالة ثابت القوة (k) والكتلة (m) من العلاقة:",
-        options: ["ω = √(m / k)", "ω = √(k / m)", "ω = k / m", "ω = 2π√(k / m)"],
-        ans: 1
-      },
-      {
-        q: "قانون الزمن الدوري (T) لجسم في حركة توافقية بسيطة هو:",
-        options: ["T = 2π√(k / m)", "T = (1/2π)√(m / k)", "T = 2π√(m / k)", "T = 2π(m / k)"],
-        ans: 2
-      },
-      {
-        q: "أقصى سرعة (V_max) تساوي:",
-        options: ["V_max = ωA²", "V_max = ωA", "V_max = -ω²A", "V_max = A / ω"],
-        ans: 1
-      },
-      {
-        q: "أقصى عجلة (a_max) تساوي:",
-        options: ["a_max = -ω²A", "a_max = ωA", "a_max = -ωA²", "a_max = ω² / A"],
-        ans: 0
-      },
-      {
-        q: "الطاقة الكلية (E) في الحركة التوافقية البسيطة:",
-        options: ["تتناقص كلما ابتعدنا عن الاتزان", "مقدار ثابت وتساوي ½ kA²", "تساوي ½ kX فقط", "تنعدم عند موضع الاتزان"],
-        ans: 1
-      },
-      {
-        q: "في الحركة التوافقية البسيطة، عندما يصل الجسم إلى أقصى إزاحة عن موضع الاتزان، فإن:",
-        options: [
-          "طاقة الحركة تساوي صفرًا وطاقة الوضع تكون عظمى",
-          "طاقة الحركة تكون عظمى وطاقة الوضع تساوي صفرًا",
-          "طاقة الحركة تساوي طاقة الوضع",
-          "الطاقة الميكانيكية الكلية تساوي صفرًا"
-        ],
-        ans: 0
-      },
-      {
-        q: "القوة التي تعمل على إعادة الجسم المهتز إلى موضع الاتزان ويكون اتجاهها معاكساً للإزاحة هي:",
-        options: ["قوة الجاذبية", "قوة الاحتكاك", "قوة الاسترداد", "القوة المركزية"],
-        ans: 2
-      },
-      {
-        q: "ثابت القوة (k) يُقدَّر بمقدار القوة اللازمة لإحداث:",
-        options: ["سرعة مقدارها الوحدة", "إزاحة أو استطالة مقدارها الوحدة", "زمن دوري مقداره الوحدة", "طاقة مقدارها الوحدة"],
-        ans: 1
-      },
-      {
-        q: "كلما زاد ثابت القوة (k) كان الجسم:",
-        options: ["أقل صلابة ويحتاج قوة أقل", "أكثر صلابة ويحتاج قوة أكبر لنفس الإزاحة", "ذا زمن دوري أكبر لنفس الكتلة", "ذا سعة اهتزاز أكبر لنفس القوة"],
-        ans: 1
-      },
-      {
-        q: "إذا زادت كتلة الجسم المهتز (m) مع ثبات (k) فإن الزمن الدوري (T):",
-        options: ["يقل", "يزداد", "يظل ثابتاً", "يصبح صفراً"],
-        ans: 1
-      },
-      {
-        q: "إذا كان سعة الاهتزاز A = 0.1 m والسرعة الزاوية ω = 5 rad/s، فإن أقصى سرعة V_max تساوي:",
-        options: ["0.02 m/s", "0.5 m/s", "2.5 m/s", "50 m/s"],
-        ans: 1
-      },
-      {
-        q: "إذا كان A = 0.2 m و ω = 3 rad/s، فإن مقدار أقصى عجلة |a_max| يساوي:",
-        options: ["0.6 m/s²", "1.8 m/s²", "9.0 m/s²", "0.06 m/s²"],
-        ans: 1
-      }
-    ];
-
-    const essayQuestions = [
-      {
-        q: "عرّف الحركة التوافقية البسيطة.",
-        keywords: ["اهتزازية", "دورية", "جيبي", "الاسترداد", "الإزاحة", "العجلة", "الاتزان", "المضاد"],
-        model: "هي حركة اهتزازية دورية تمثل بمنحنى جيبي تتناسب فيها قوة الاسترداد طردياً مع الإزاحة (أو تتناسب فيها العجلة مع الإزاحة عن موضع الاتزان طردياً وفي الاتجاه المضاد)."
-      },
-      {
-        q: "ما المقصود بقوة الاسترداد (F)؟ وما اتجاهها بالنسبة للإزاحة؟",
-        keywords: ["إعادة", "الجسم", "المهتز", "الاتزان", "معاكس", "الإزاحة"],
-        model: "هي القوة التي تعمل على إعادة الجسم المهتز إلى موضع الاتزان، ويكون اتجاهها دائماً معاكساً للإزاحة."
-      },
-      {
-        q: "عرّف ثابت القوة (k)، ووضّح ماذا يحدث عندما تزداد قيمته.",
-        keywords: ["القوة", "إزاحة", "استطالة", "الوحدة", "صلابة", "أكبر"],
-        model: "يُقدَّر بمقدار القوة اللازمة لإحداث إزاحة أو استطالة مقدارها الوحدة؛ وكلما زادت قيمة k كان الجسم أكثر صلابة ويحتاج قوة أكبر لنفس الإزاحة."
-      },
-      {
-        q: "اكتب العلاقة الرياضية للطاقة الكلية (E) في الحركة التوافقية البسيطة، واذكر ماذا يمثل كل رمز فيها.",
-        keywords: ["KE", "PE", "k", "A", "X", "m", "V", "ثابت"],
-        model: "E = KE + PE = ½ kA² (مقدار ثابت)، وطاقة الوضع PE = ½ kX²، وطاقة الحركة KE = ½ mV²، حيث E الطاقة الكلية، KE طاقة الحركة، PE طاقة الوضع، k ثابت القوة، A سعة الاهتزاز، X الإزاحة، m الكتلة، V السرعة."
-      },
-      {
-        q: "لماذا تظهر الإشارة السالبة في العلاقة F = -kX وفي علاقة العجلة a = -ω²X؟",
-        keywords: ["معاكس", "الاتجاه", "المضاد", "الإزاحة", "الاتزان"],
-        model: "لأن اتجاه قوة الاسترداد والعجلة يكون دائماً في الاتجاه المضاد (المعاكس) لاتجاه الإزاحة عن موضع الاتزان."
-      }
-    ];
-
-    function renderQuestions() {
-      const mcqDiv = document.getElementById("mcqContainer");
-      mcqDiv.innerHTML = mcqQuestions.map((item, idx) => `
-        <div class="question" id="mcq-card-${idx}">
-          <div class="q-header">
-            <span>${idx + 1}. ${item.q}</span>
-            <span class="q-pts">1 درجة</span>
-          </div>
-          <div class="options">
-            ${item.options.map((opt, oIdx) => `
-              <label class="opt">
-                <input type="radio" name="mcq_${idx}" value="${oIdx}" required />
-                <span>${opt}</span>
-              </label>
-            `).join("")}
-          </div>
-          <div id="mcq-fb-${idx}"></div>
-        </div>
-      `).join("");
-
-      const essayDiv = document.getElementById("essayContainer");
-      essayDiv.innerHTML = essayQuestions.map((item, idx) => {
-        const qNum = idx + 21;
-        return `
-          <div class="question" id="essay-card-${idx}">
-            <div class="q-header">
-              <span>${qNum}. ${item.q}</span>
-              <span class="q-pts">درجتان</span>
-            </div>
-            <textarea name="essay_${idx}" id="essay_${idx}" required placeholder="اكتب إجابتك هنا..."></textarea>
-            <div id="essay-fb-${idx}"></div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function scoreEssay(answerText, item) {
-      const clean = (answerText || "").trim();
-      if (!clean) return 0;
-      let hits = 0;
-      for (const kw of item.keywords) {
-        if (clean.includes(kw)) hits++;
-      }
-      if (hits >= 3) return 2;
-      if (hits >= 1 || clean.length >= 20) return 1;
-      return 0;
-    }
-
-    function submitExam(e) {
-      e.preventDefault();
-      if (localStorage.getItem(STORAGE_KEY)) return;
-
-      const name = document.getElementById("studentName").value.trim();
-      if (!name) return;
-
-      let mcqScore = 0;
-      const mcqAnswers = [];
-      mcqQuestions.forEach((item, idx) => {
-        const chosen = document.querySelector(`input[name="mcq_${idx}"]:checked`);
-        const val = chosen ? Number(chosen.value) : -1;
-        mcqAnswers.push(val);
-        if (val === item.ans) mcqScore += 1;
-      });
-
-      let essayScore = 0;
-      const essayAnswers = [];
-      essayQuestions.forEach((item, idx) => {
-        const txt = document.getElementById(`essay_${idx}`).value.trim();
-        essayAnswers.push(txt);
-        essayScore += scoreEssay(txt, item);
-      });
-
-      const totalScore = mcqScore + essayScore;
-      const record = {
-        name, mcqScore, essayScore, totalScore,
-        mcqAnswers, essayAnswers,
-        submittedAt: new Date().toLocaleString("ar-EG")
-      };
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
-      applyLockedState(record);
-    }
-
-    function applyLockedState(record) {
-      document.getElementById("lockedBanner").classList.remove("hidden");
-      document.getElementById("submitBox").classList.add("hidden");
-
-      const nameInput = document.getElementById("studentName");
-      nameInput.value = record.name;
-      nameInput.disabled = true;
-
-      mcqQuestions.forEach((item, idx) => {
-        const radios = document.querySelectorAll(`input[name="mcq_${idx}"]`);
-        radios.forEach((r, rIdx) => {
-          r.disabled = true;
-          if (rIdx === record.mcqAnswers[idx]) r.checked = true;
-        });
-
-        const fb = document.getElementById(`mcq-fb-${idx}`);
-        const isCorrect = record.mcqAnswers[idx] === item.ans;
-        fb.className = `feedback ${isCorrect ? "fb-ok" : "fb-bad"}`;
-        fb.textContent = isCorrect
-          ? "إجابة صحيحة (1 / 1)"
-          : `إجابة خاطئة (0 / 1) — الإجابة الصحيحة: ${item.options[item.ans]}`;
-      });
-
-      essayQuestions.forEach((item, idx) => {
-        const ta = document.getElementById(`essay_${idx}`);
-        ta.value = record.essayAnswers[idx] || "";
-        ta.disabled = true;
-
-        const pts = scoreEssay(record.essayAnswers[idx] || "", item);
-        const fb = document.getElementById(`essay-fb-${idx}`);
-        fb.className = "feedback fb-essay";
-        fb.innerHTML = `<strong>درجة السؤال: ${pts} / 2</strong><br/><strong>الإجابة النموذجية:</strong> ${item.model}`;
-      });
-
-      const resBox = document.getElementById("resultBox");
-      resBox.classList.remove("hidden");
-      document.getElementById("studentSummary").textContent =
-        `الطالب: ${record.name} — تاريخ التسليم: ${record.submittedAt}`;
-      document.getElementById("scoreDisplay").textContent =
-        `الدرجة النهائية: ${record.totalScore} / 30`;
-      document.getElementById("breakdownDisplay").textContent =
-        `الاختيار من متعدد: ${record.mcqScore} / 20  |  الأسئلة المقالية: ${record.essayScore} / 10`;
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function copyWhatsAppResult() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const r = JSON.parse(raw);
-      const text =
-`نتيجة امتحان الفيزياء (الحركة التوافقية البسيطة)
-الاسم: ${r.name}
-الدرجة الكلية: ${r.totalScore} / 30
-- الاختياري: ${r.mcqScore} / 20
-- المقالي: ${r.essayScore} / 10
-تاريخ التسليم: ${r.submittedAt}`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById("copyStatus").textContent =
-          "تم نسخ النتيجة! يمكنك لصقها الآن في الواتساب.";
-      }).catch(() => {
-        document.getElementById("copyStatus").textContent =
-          "تعذر النسخ التلقائي، يمكنك تحديد النص يدوياً.";
-      });
-    }
-
-    function toggleTeacherPanel() {
-      document.getElementById("teacherPanel").classList.toggle("hidden");
-    }
-
-    function unlockExamForTeacher() {
-      const pin = document.getElementById("teacherPin").value.trim();
-      const msg = document.getElementById("teacherMsg");
-      if (pin !== TEACHER_PIN) {
-        msg.textContent = "رمز المعلم غير صحيح.";
-        return;
-      }
-      localStorage.removeItem(STORAGE_KEY);
-      msg.textContent = "تم فك القفل بنجاح، جاري إعادة تحميل الصفحة...";
-      setTimeout(() => location.reload(), 600);
-    }
-
-    renderQuestions();
-    const existing = localStorage.getItem(STORAGE_KEY);
-    if (existing) {
-      applyLockedState(JSON.parse(existing));
-    }
-  </script>
-</body>
-  </html>
+<header><div class="head">
+<div><h1>امتحان الفيزياء — المجال المغناطيسي للملف الدائري والملف اللولبي</h1>
+<div class="sub">الصف الثالث الثانوي | 14 اختيارًا من متعدد + 6 أسئلة مقالية | درجة الاختياري: 14</div></div>
+<div class="timer" id="timer">90:00</div>
+</div></header>
+<main>
+<div id="lockNotice" class="notice hidden">تم تسليم الامتحان من هذا المتصفح بالفعل. لا يمكن إعادة الحل على هذا المتصفح.</div>
+<div class="card">
+<h2>تعليمات الامتحان</h2>
+<ul>
+<li>زمن الامتحان 90 دقيقة، ويبدأ العد التنازلي بعد بدء الامتحان.</li>
+<li>أجب عن الأسئلة الأربعة عشر الاختيارية والأسئلة المقالية الستة.</li>
+<li>الاختياري من 14 درجة ويُصحح آليًا. الأسئلة المقالية الستة بلا درجات آلية، ويصححها المعلم يدويًا.</li>
+<li>عند انتهاء الوقت سيتم تسليم الإجابات الموجودة تلقائيًا.</li>
+<li>بعد التسليم ستظهر إجاباتك المقالية في ملخص لتصويره وإرساله للمعلم على واتساب.</li>
+</ul>
+<div class="hint">تنبيه: قفل المحاولة يعمل على المتصفح والجهاز نفسه فقط. هذا الإصدار لا يرسل الإجابات تلقائيًا إلى المعلم ولا يوفر قفلًا مركزيًا بين الأجهزة.</div>
+</div>
+<div class="card" id="studentCard">
+<h2>بيانات الطالب</h2>
+<label class="field" for="studentName">الاسم الثلاثي *</label>
+<input id="studentName" type="text" required placeholder="اكتب اسمك الثلاثي">
+</div>
+<form id="examForm">
+<div class="card"><h2>أولًا: اختر الإجابة الصحيحة (14 درجة)</h2><div id="mcq"></div></div>
+<div class="card"><h2>ثانيًا: الأسئلة المقالية (للتصحيح اليدوي)</h2><div id="essay"></div></div>
+<div class="actions" id="submitArea"><button class="submit" type="submit">تسليم الامتحان</button></div>
+</form>
+<div class="card result hidden" id="result">
+<h2>نتيجة الامتحان</h2><div id="studentResult"></div><div class="score" id="score"></div>
+<div id="details" class="hint"></div>
+<p class="hint">الدرجة المعروضة تخص الاختيار من متعدد فقط. إجاباتك المقالية أدناه محفوظة في هذا الملخص لتصويره وإرساله للمعلم.</p>
+<div id="essaySummary" class="hint"></div>
+<button class="secondary" type="button" id="copyBtn">نسخ النتيجة للواتساب</button> <span id="copyMsg" class="hint"></span>
+</div>
+</main>
+<script>
+const KEY="physics_circular_solenoid_submitted_v1";
+const DURATION=90*60;
+let remaining=DURATION, timerHandle=null, submitted=false;
+const questions=[
+{q:"يتحدد اتجاه المجال المغناطيسي عند مركز ملف دائري يمر به تيار باستخدام:",o:["قاعدة اليد اليمنى للملف الدائري","قاعدة فلمنج لليد اليسرى","قاعدة لنز","قاعدة أوم"],a:0},
+{q:"إذا زادت شدة التيار المار في ملف دائري إلى مثليها مع ثبات باقي العوامل، فإن كثافة الفيض عند المركز:",o:["تقل للنصف","تتضاعف","تظل ثابتة","تزداد أربعة أمثال"],a:1},
+{q:"كثافة الفيض المغناطيسي عند مركز ملف دائري عدد لفاته N ونصف قطره r يمر به تيار I تتناسب مع:",o:["I r / N","N I / r","N r / I","r / N I"],a:1},
+{q:"عند مضاعفة عدد لفات ملف دائري مع ثبات نصف قطره وشدة التيار، فإن كثافة الفيض عند المركز:",o:["تقل للنصف","تتضاعف","لا تتغير","تصبح أربعة أمثال"],a:1},
+{q:"إذا انعكس اتجاه التيار في ملف دائري فإن المجال المغناطيسي عند مركزه:",o:["ينعدم دائمًا","ينعكس اتجاهه","يتضاعف مقداره","لا يتغير اتجاهه"],a:1},
+{q:"وحدة قياس كثافة الفيض المغناطيسي في النظام الدولي هي:",o:["تسلا","ويبر","أمبير","هنري"],a:0},
+{q:"يكون المجال المغناطيسي داخل ملف لولبي طويل بعيدًا عن نهايتيه:",o:["ضعيفًا وغير منتظم","منتظمًا تقريبًا وموازيًا لمحوره","عموديًا على محوره","منعدمًا"],a:1},
+{q:"كثافة الفيض داخل ملف لولبي طويل تتناسب طرديًا مع:",o:["طول الملف فقط","عدد اللفات لكل وحدة طول وشدة التيار","مربع نصف قطر الملف","مقاومة السلك فقط"],a:1},
+{q:"إذا زادت شدة التيار في ملف لولبي إلى ثلاثة أمثالها مع ثبات كثافة اللفات، فإن كثافة الفيض:",o:["تقل للثلث","تتضاعف","تصبح ثلاثة أمثال","لا تتغير"],a:2},
+{q:"القطب الشمالي لطرف الملف اللولبي يُحدد بالنظر إلى الطرف؛ فإذا بدا التيار حوله عكس اتجاه عقارب الساعة كان الطرف:",o:["شماليًا","جنوبيًا","متعادلًا","لا يمكن تحديده"],a:0},
+{q:"ملف لولبي طوله 0.5 m وعدد لفاته 1000؛ كثافة اللفات تساوي:",o:["200 لفة/m","500 لفة/m","1000 لفة/m","2000 لفة/m"],a:3},
+{q:"إذا تضاعف طول ملف لولبي وتضاعف عدد لفاته مع ثبات التيار، فإن كثافة الفيض داخله تقريبًا:",o:["تتضاعف","تقل للنصف","لا تتغير","تصبح أربعة أمثال"],a:2},
+{q:"عند إدخال قلب من مادة ذات نفاذية مغناطيسية أكبر داخل ملف لولبي، فإن كثافة الفيض داخله غالبًا:",o:["تزداد","تقل","تنعدم","لا تتأثر مطلقًا"],a:0},
+{q:"أي العوامل التالية يؤدي إلى زيادة كثافة الفيض عند مركز ملف دائري؟",o:["تقليل شدة التيار","زيادة نصف القطر مع ثبات الباقي","زيادة عدد اللفات","عكس اتجاه التيار فقط"],a:2}
+];
+const essays=[
+{q:"اكتب العلاقة التي تحسب كثافة الفيض المغناطيسي عند مركز ملف دائري، وفسّر الرموز والعوامل المؤثرة فيها.",k:["μ","2","نصف القطر","عدد اللفات","التيار"],model:"لملف دائري عدد لفاته N ونصف قطره r يمر به تيار I: B = μ₀ N I / 2r."},
+{q:"اشرح كيف تحدد قطبي الملف الدائري أو اتجاه المجال عند مركزه باستخدام قاعدة اليد اليمنى.",k:["أصابع","الإبهام","التيار","المجال","القطب"],model:"تلتف أصابع اليد اليمنى مع اتجاه التيار في اللفات، ويشير الإبهام إلى اتجاه المجال على محور الملف وإلى جهة القطب الشمالي."},
+{q:"ملف دائري عدد لفاته 20 ونصف قطره 0.1 m يمر به تيار 2 A. اكتب التعويض في قانون كثافة الفيض عند المركز.",k:["20","0.1","2","μ","تعويض"],model:"B = μ₀ N I / 2r = μ₀ × 20 × 2 / (2 × 0.1)."},
+{q:"اكتب العلاقة التي تحسب كثافة الفيض داخل ملف لولبي طويل، ووضح معنى n و I و μ₀.",k:["B","μ","n","اللفات","التيار"],model:"B = μ₀ n I؛ حيث n عدد اللفات لكل وحدة طول، وI شدة التيار، وμ₀ نفاذية vacuum المغناطيسية."},
+{q:"قارن بين المجال المغناطيسي داخل الملف اللولبي الطويل وخارجه من حيث الشدة والانتظام.",k:["داخل","منتظم","خارج","ضعيف","صفر"],model:"داخل الملف اللولبي الطويل يكون المجال قويًا ومنتظمًا تقريبًا، وخارجه يكون ضعيفًا جدًا مقارنة بالداخل."},
+{q:"ملف لولبي طوله 0.4 m وعدد لفاته 800 ويمر به تيار 1.5 A. احسب كثافة اللفات n ثم اكتب العلاقة المستخدمة لإيجاد B.",k:["2000","لفة","متر","n","μ","1.5"],model:"n = N/L = 800/0.4 = 2000 لفة/m، ثم B = μ₀ n I."}
+];
+function render(){
+document.getElementById("mcq").innerHTML=questions.map((x,i)=>`<div class="question"><div class="qhead"><span>${i+1}. ${x.q}</span><span class="pts">1 درجة</span></div><div class="options">${x.o.map((v,j)=>`<label class="opt"><input type="radio" name="m${i}" value="${j}" required><span>${v}</span></label>`).join("")}</div></div>`).join("");
+document.getElementById("essay").innerHTML=essays.map((x,i)=>`<div class="question"><div class="qhead"><span>${i+15}. ${x.q}</span><span class="pts">تصحيح يدوي</span></div><textarea name="e${i}" required placeholder="اكتب إجابتك بالتفصيل..."></textarea></div>`).join("");
+}
+function startTimer(){timerHandle=setInterval(()=>{remaining--;const m=Math.floor(remaining/60),s=remaining%60;document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(remaining<=0){clearInterval(timerHandle);submit(true);}},1000);}
+function submit(auto=false){
+if(submitted)return;
+const name=document.getElementById("studentName").value.trim();
+if(!name){alert("اكتب الاسم الثلاثي أولًا.");return;}
+if(!auto&&!document.getElementById("examForm").reportValidity())return;
+let mcqScore=0,answers=[];
+questions.forEach((q,i)=>{let c=document.querySelector(`input[name="m${i}"]:checked`);let v=c?Number(c.value):-1;answers.push(v);if(v===q.a)mcqScore++;});
+let essayAnswers=essays.map((q,i)=>document.querySelector(`[name="e${i}"]`).value);
+let record={name,mcqScore,answers,essayAnswers,at:new Date().toLocaleString("ar-EG"),auto};
+localStorage.setItem(KEY,JSON.stringify(record));showResult(record);submitted=true;if(timerHandle)clearInterval(timerHandle);
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function showResult(r){
+document.getElementById("lockNotice").classList.remove("hidden");document.getElementById("submitArea").classList.add("hidden");
+document.getElementById("studentName").disabled=true;
+questions.forEach((q,i)=>{document.querySelectorAll(`input[name="m${i}"]`).forEach((el,j)=>{el.disabled=true;el.checked=r.answers[i]===j;});});
+essays.forEach((q,i)=>{let el=document.querySelector(`[name="e${i}"]`);el.value=r.essayAnswers[i]||"";el.disabled=true;});
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("studentResult").textContent=`الطالب: ${r.name} — ${r.at}${r.auto?" — تم التسليم بانتهاء الوقت":""}`;
+document.getElementById("score").textContent=`درجة الاختياري: ${r.mcqScore} / 14`;
+document.getElementById("details").textContent=`تم تصحيح 14 سؤال اختيار من متعدد آليًا. الأسئلة المقالية الستة غير محسوبة في هذه الدرجة وتنتظر تصحيح المعلم.`;
+document.getElementById("essaySummary").innerHTML=`<h3>إجابات الأسئلة المقالية — أرسل هذه الصفحة للمعلم</h3>`+essays.map((q,i)=>`<div class="question"><strong>${i+15}. ${q.q}</strong><p style="white-space:pre-wrap">${escapeHtml(r.essayAnswers[i]||"لم تتم الإجابة")}</p></div>`).join("");
+}
+document.getElementById("examForm").addEventListener("submit",e=>{e.preventDefault();submit(false);});
+document.getElementById("copyBtn").addEventListener("click",async()=>{let r=JSON.parse(localStorage.getItem(KEY)||"null");if(!r)return;let t=`نتيجة امتحان الفيزياء — الملف الدائري والملف اللولبي\nالاسم: ${r.name}\nدرجة الاختياري: ${r.mcqScore}/14\nالمقالي (للتصحيح اليدوي):\n`+essays.map((q,i)=>`${i+15}. ${q.q}\nالإجابة: ${r.essayAnswers[i]||"لم تتم الإجابة"}`).join("\n\n")+`\n${r.at}`;try{await navigator.clipboard.writeText(t);document.getElementById("copyMsg").textContent="تم نسخ النتيجة.";}catch(e){document.getElementById("copyMsg").textContent=t;}});
+render();
+let old=localStorage.getItem(KEY);if(old){showResult(JSON.parse(old));submitted=true;document.getElementById("timer").textContent="تم التسليم";}else{startTimer();}
+</script>
+</body></html>
